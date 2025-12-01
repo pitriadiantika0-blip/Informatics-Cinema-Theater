@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan Tiket Bioskop</title>
+    <link rel="stylesheet" href="bioskop.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🎬 INFORMATICS CINEMA THEATER</h1>
+            <p>Sistem Pemesanan Tiket Online</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Section: Daftar Film -->
+        <section id="film-section" class="section">
+            <h2>Film Yang Sedang Tayang</h2>
+            <div id="film-list" class="film-grid">
+                <!-- Film cards akan di-generate oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- Section: Pemilihan Kursi -->
+        <section id="booking-section" class="section hidden">
+            <button onclick="kembaliKeFilm()" class="btn-back">← Kembali ke Daftar Film</button>
+            
+            <div class="booking-info">
+                <h2 id="selected-film-title"></h2>
+                <div class="info-row">
+                    <span><strong>Genre:</strong> <span id="selected-genre"></span></span>
+                    <span><strong>Harga:</strong> Rp <span id="selected-price"></span></span>
+                </div>
+            </div>
+
+            <div class="screen">LAYAR</div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="seat available"></div>
+                    <span>Tersedia</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat selected"></div>
+                    <span>Dipilih</span>
+                </div>
+                <div class="legend-item">
+                    <div class="seat occupied"></div>
+                    <span>Terpesan</span>
+                </div>
+            </div>
+
+            <div id="seats-container" class="seats-container">
+                <!-- Kursi akan di-generate oleh JavaScript -->
+            </div>
+
+            <div class="booking-summary">
+                <div class="summary-item">
+                    <span>Kursi Dipilih:</span>
+                    <span id="selected-seats-display">-</span>
+                </div>
+                <div class="summary-item">
+                    <span>Jumlah Tiket:</span>
+                    <span id="ticket-count">0</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total Harga:</span>
+                    <span>Rp <span id="total-price">0</span></span>
+                </div>
+            </div>
+
+            <button onclick="konfirmasiPemesanan()" class="btn-book" id="btn-confirm">
+                Konfirmasi Pemesanan
+            </button>
+        </section>
+
+        <!-- Section: Ringkasan Pesanan -->
+        <section id="summary-section" class="section">
+            <h2>Ringkasan Pesanan Hari Ini</h2>
+            <div id="order-summary">
+                <!-- Ringkasan akan di-generate oleh JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Konfirmasi -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>✅ Pemesanan Berhasil!</h2>
+            <div id="modal-details"></div>
+            <button onclick="closeModal()" class="btn-book">OK</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Informatics Cinema Theater. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="bioskop.js"></script>
+</body>
+</html>
